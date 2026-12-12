@@ -15,6 +15,20 @@ function updateCartCount() {
   }
 }
 
+function formatPrice(price) {
+  return "Rs. " + price.toLocaleString("en-US");
+}
+
+function getSubtotal() {
+  return cart.reduce((total, item) => total + item.price * item.qty, 0);
+}
+
+// Rs. 299 delivery, free above Rs. 3499
+function getShipping(subtotal) {
+  if (subtotal == 0 || subtotal > 3499) return 0;
+  return 299;
+}
+
 function addToCart(product, size, qty) {
   // same product with same size already in cart, so just add to qty
   let existing = cart.find(item => item.id == product.id && item.size == size);

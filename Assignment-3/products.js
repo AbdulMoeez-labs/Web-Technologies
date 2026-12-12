@@ -2,10 +2,6 @@
 
 let allProducts = [];
 
-function formatPrice(price) {
-  return "Rs. " + price.toLocaleString("en-US");
-}
-
 function getDiscount(product) {
   return Math.round((1 - product.price / product.oldPrice) * 100);
 }
