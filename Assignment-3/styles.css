@@ -3,7 +3,6 @@
 html { scroll-behavior: smooth; }
 body { font-family: "Poppins", Arial, sans-serif; color: var(--ink); margin: 0; }
 a { color: inherit; text-decoration: none; }
-.toggle { position: absolute; opacity: 0; pointer-events: none; }
 
 /* ---------- ticker ---------- */
 .ticker { overflow: hidden; white-space: nowrap; font-size: .8rem; text-transform: uppercase; height: 34px; line-height: 34px; }
@@ -120,7 +119,7 @@ del { color: var(--muted); font-weight: 400; font-size: .85em; margin-left: .4re
 
 /* ---------- cart popup ---------- */
 .popup { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; place-items: center; z-index: 2000; padding: 1rem; }
-#cart-pop:checked ~ .popup { display: grid; }
+.popup.show { display: grid; }
 .popup-bg { position: absolute; inset: 0; margin: 0; }
 .popup-box { position: relative; background: #fff; padding: 2rem; max-width: 360px; width: 100%; text-align: center; animation: fade .3s both; }
 .tick { width: 54px; height: 54px; border-radius: 50%; background: #17803d; color: #fff; font-size: 1.7rem; display: grid; place-items: center; margin: 0 auto 1rem; }

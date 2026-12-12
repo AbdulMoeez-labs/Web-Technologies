@@ -11,7 +11,6 @@
 <body>
 
 <!-- top bar -->
-<input type="checkbox" id="cart-pop" class="toggle" aria-hidden="true">
 <div class="ticker"><div class="ticker-track"><span>Rs. 299/- DELIVERY CHARGES - FREE SHIPPING ABOVE Rs. 3499/-</span></div></div>
 
 <!-- header section -->
@@ -25,26 +24,18 @@
         <li class="nav-item"><a class="nav-link" href="index.html#women">Women</a></li>
         <li class="nav-item"><a class="nav-link" href="index.html#kids">Kids</a></li>
       </ul>
+      <div class="tools d-flex align-items-center">
+        <a class="cart-link" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cart-count" id="cart-count">0</span></a>
+      </div>
     </div>
   </nav>
 </header>
 
 <main>
-  <!-- the single product details page -->
-  <section id="men-polos-1">
-    <div class="container py-4">
-      <a class="breadcrumbs" href="index.html#men">&larr; Back to Men</a>
-      <div class="row g-4 g-lg-5 mt-1">
-        <div class="col-12 col-md-6"><span class="thumb" style="--img:url('images/Polo-1(2).webp')"></span></div>
-        <div class="col-12 col-md-6">
-          <h1 class="pd-title">Classic Pique Polo</h1>
-          <p class="pd-price"><span class="now">Rs. 1,495</span><del>Rs. 2,990</del></p>
-          <p class="pd-desc">A classic pique polo shirt crafted from premium cotton for a comfortable fit. Features a ribbed collar and cuffs, button placket, and embroidered logo on the chest.</p>
-          <p><span class="stock">&#10003; In Stock</span></p>
-          <div class="opts"><label>Size<select><option>S</option><option>M</option><option>L</option></select></label></div>
-          <div class="pd-actions"><input class="qty" type="number" min="1" value="1"><label class="btn-dark-ess" for="cart-pop">Add to Cart</label></div>
-        </div>
-      </div>
+  <!-- product details come from products.json using ?id= in the url -->
+  <section>
+    <div class="container py-4" id="product-detail">
+      <p class="grid-msg">Loading product...</p>
     </div>
   </section>
 </main>
@@ -57,14 +48,18 @@
 </footer>
 
 <!-- added to cart popup -->
-<div class="popup" role="dialog" aria-label="Added to cart">
-  <label class="popup-bg" for="cart-pop" aria-label="Close"></label>
+<div class="popup" id="cart-popup" role="dialog" aria-label="Added to cart">
+  <div class="popup-bg popup-close"></div>
   <div class="popup-box">
     <div class="tick">&#10003;</div>
     <h5>Item added to cart!</h5>
-    <p class="text-muted small">Your item has been added to the shopping cart.</p>
-    <label class="btn-dark-ess mt-3" for="cart-pop">OK</label>
+    <p class="text-muted small" id="popup-text">Your item has been added to the shopping cart.</p>
+    <button type="button" class="btn-dark-ess mt-3 popup-close">OK</button>
+    <a class="d-block mt-2 small" href="cart.html">View Cart</a>
   </div>
 </div>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
 </body>
 </html>

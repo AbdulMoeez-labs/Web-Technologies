@@ -1,5 +1,7 @@
 // load products from json and show them on the page
 
+let allProducts = [];
+
 function formatPrice(price) {
   return "Rs. " + price.toLocaleString("en-US");
 }
@@ -69,6 +71,44 @@ function showNewArrivals(products) {
   grid.innerHTML = featured.map(createCard).join("");
 }
 
+// product.html page, finds the product using ?id= from the url
+function showProductDetail(products) {
+  let box = document.getElementById("product-detail");
+  if (!box) return;
+
+  let params = new URLSearchParams(window.location.search);
+  let id = params.get("id");
+  let product = products.find(p => p.id == id);
+
+  if (!product) {
+    box.innerHTML = `<p class="grid-msg error">Product not found. <a href="index.html">Go back to home</a></p>`;
+    return;
+  }
+
+  document.title = "ESSENTIA | " + product.name;
+
+  let sizeOptions = product.sizes.map(size => `<option>${size}</option>`).join("");
+  let sectionName = product.section.charAt(0).toUpperCase() + product.section.slice(1);
+
+  box.innerHTML = `
+    <a class="breadcrumbs" href="index.html#${product.section}">&larr; Back to ${sectionName}</a>
+    <div class="row g-4 g-lg-5 mt-1">
+      <div class="col-12 col-md-6"><span class="thumb" style="--img:url('${product.detailImage}')"></span></div>
+      <div class="col-12 col-md-6">
+        <p class="breadcrumbs mb-1">${product.category}</p>
+        <h1 class="pd-title">${product.name}</h1>
+        <p class="pd-price"><span class="now">${formatPrice(product.price)}</span><del>${formatPrice(product.oldPrice)}</del></p>
+        <p class="pd-desc">${product.description}</p>
+        <p><span class="stock">&#10003; In Stock</span></p>
+        <div class="opts"><label>Size<select id="size">${sizeOptions}</select></label></div>
+        <div class="pd-actions">
+          <input class="qty" id="qty" type="number" min="1" value="1">
+          <button type="button" class="btn-dark-ess add-to-cart" data-id="${product.id}">Add to Cart</button>
+        </div>
+      </div>
+    </div>`;
+}
+
 async function loadProducts() {
   try {
     let response = await fetch("products.json");
@@ -76,11 +116,13 @@ async function loadProducts() {
       throw new Error("products.json not found");
     }
     let products = await response.json();
+    allProducts = products;
 
     showNewArrivals(products);
     showSection(products, "men");
     showSection(products, "women");
     showSection(products, "kids");
+    showProductDetail(products);
   } catch (error) {
     console.log("Error loading products:", error);
     document.querySelectorAll(".grid-msg").forEach(msg => {
