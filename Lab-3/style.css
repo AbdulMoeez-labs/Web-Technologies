@@ -1,0 +1,73 @@
+
+/* Navbar menu for mobile screens (same as lab 2) */
+#nav-toggle:checked ~ .navbar-collapse {
+    display: block !important;
+}
+
+/* Hamburger button */
+.navbar-toggler {
+    cursor: pointer;
+    margin: 0;
+}
+
+/* Space between navbar links */
+.navbar-nav .nav-link {
+    padding: 0.6rem 1rem;
+}
+
+/* Box that holds each drill */
+.drill-box {
+    max-width: 480px;
+}
+
+/* Product card on stepper page */
+.drill-card {
+    max-width: 320px;
+}
+
+/* Product image (same as lab 2) */
+.ph {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-image: var(--img);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Minus, number and plus in one row */
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.stepper button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+/* The quantity number */
+#qty {
+    min-width: 2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Email message under the input */
+.msg {
+    min-height: 1.5rem;
+    font-weight: 600;
+}
+
+.msg.valid {
+    color: #198754;
+}
+
+.msg.invalid {
+    color: #dc3545;
+}

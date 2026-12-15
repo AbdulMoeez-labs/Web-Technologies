@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3 - Live Search</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR: same as lab 2, links go to the 3 drills -->
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="stepper.html">My Shop</a>
+
+    <input type="checkbox" id="nav-toggle" class="d-none">
+    <label for="nav-toggle" class="navbar-toggler" aria-label="Toggle menu">
+      <span class="navbar-toggler-icon"></span>
+    </label>
+
+    <div class="navbar-collapse collapse justify-content-center">
+      <ul class="navbar-nav text-center">
+        <li class="nav-item"><a class="nav-link" href="stepper.html">Quantity Stepper</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="search.html">Live Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="email.html">Email Check</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- DRILL 2: live search -->
+<main class="container py-5">
+  <h1 class="h3 mb-1">Drill 2: Live Search</h1>
+  <p class="text-muted mb-4">Start typing to filter the products. The page does not reload.</p>
+
+  <div class="drill-box">
+    <input type="search" id="search" class="form-control" placeholder="Search products..." aria-label="Search products" autocomplete="off">
+    <p id="result-count" class="small text-muted mt-2 mb-2"></p>
+    <ul id="product-list" class="list-group"></ul>
+    <p id="no-result" class="text-danger mt-2 d-none">No products found.</p>
+  </div>
+</main>
+
+<script src="search.js"></script>
+</body>
+</html>

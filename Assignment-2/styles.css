@@ -70,7 +70,7 @@ body:has(.view:target) .navbar-nav a[href="#home"] { font-weight: 400; }
 /* promo band */
 .promo { background: var(--sale); color: #fff; text-align: center; padding: 3rem 1rem; }
 .promo h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 700; margin: 0 0 1rem; animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 50% { transform: scale(1.04); } }
+@keyframes pulse { 50% { transform: scale(1.02); } }
 .features { background: var(--soft); text-align: center; padding: 2rem 0; }
 .features h6 { text-transform: uppercase; font-weight: 600; font-size: .85rem; margin: 0 0 .2rem; }
 .features p { font-size: .8rem; color: var(--muted); margin: 0; }

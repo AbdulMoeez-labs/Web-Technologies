@@ -2,8 +2,8 @@
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
-    margin: 0;
-    padding: 0;
+    margin: 0px;
+    padding: 0px;
     background-color: #f4f4f4;
     color: #222;
 }
@@ -21,7 +21,7 @@ header {
 header img {
     width: 150px;
     height: 150px;
-    border-radius: 50%;
+    border-radius: 40%;
     border: 4px solid white;
     object-fit: cover;
     margin-bottom: 15px;
