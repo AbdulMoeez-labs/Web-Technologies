@@ -26,6 +26,12 @@ app.use("/api/auth", authRoutes);
 // any other /api url that did not match
 app.use("/api", notFound);
 
+// login tokens can't be made without the secret
+if (!process.env.JWT_SECRET) {
+  console.log("JWT_SECRET is missing in .env");
+  process.exit(1);
+}
+
 // connect to MongoDB first, then start listening
 connectDB()
   .then(() => {
