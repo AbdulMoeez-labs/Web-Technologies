@@ -2,24 +2,31 @@
 require("dotenv").config({ quiet: true }); // reads PORT and MONGO_URI from .env
 
 const express = require("express");
-const mongoose = require("mongoose");
+const path = require("path");
+const connectDB = require("./config/db");
+const logger = require("./middleware/logger");
+const notFound = require("./middleware/notFound");
+const productRoutes = require("./routes/productRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// lets us read JSON sent in a request body (req.body)
-app.use(express.json());
+// middleware (runs for every request, top to bottom)
+app.use(logger);          // our custom logger
+app.use(express.json());  // turns JSON body into req.body
 
-// test route to check the server is alive
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", database: mongoose.connection.readyState === 1 ? "connected" : "not connected" });
-});
+// serve the frontend (html, css, js, images) from the client folder
+app.use(express.static(path.join(__dirname, "..", "client")));
+
+// api routes
+app.use("/api/products", productRoutes);
+
+// any other /api url that did not match
+app.use("/api", notFound);
 
 // connect to MongoDB first, then start listening
-mongoose
-  .connect(process.env.MONGO_URI)
+connectDB()
   .then(() => {
-    console.log("MongoDB connected");
     app.listen(PORT, () => console.log("Server running on http://localhost:" + PORT));
   })
   .catch((err) => {

@@ -64,7 +64,7 @@ body:has(.view:target) .navbar-nav a[href="#home"] { font-weight: 400; }
 
 /* section tiles on home */
 .tile { display: flex; align-items: flex-end; aspect-ratio: 4 / 5; padding: 1.5rem; color: #fff; font-size: 1.4rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; position: relative; overflow: hidden; background: #ecebe8 var(--img) center / cover; }
-.tile::before { content: ""; position: absolute; inset: 0; background: var(--img) center / cover, url(images/placeholder.svg) center / cover; transition: transform .6s; }
+.tile::before { content: ""; position: absolute; inset: 0; background: var(--img) center / cover, url(../images/placeholder.svg) center / cover; transition: transform .6s; }
 .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.6)); }
 .tile span { position: relative; z-index: 1; }
 .tile:hover::before { transform: scale(1.08); }
@@ -79,7 +79,7 @@ body:has(.view:target) .navbar-nav a[href="#home"] { font-weight: 400; }
 .features p { font-size: .8rem; color: var(--muted); margin: 0; }
 
 /* ---------- product cards ---------- */
-.thumb { display: block; aspect-ratio: 3 / 4; background: #ecebe8 center / cover; background-image: var(--img), url(images/placeholder.svg); position: relative; overflow: hidden; transition: transform .5s; }
+.thumb { display: block; aspect-ratio: 3 / 4; background: #ecebe8 center / cover; background-image: var(--img), url(../images/placeholder.svg); position: relative; overflow: hidden; transition: transform .5s; }
 .card-wrap { overflow: hidden; }
 .product-card:hover .thumb { transform: scale(1.06); }
 .badge-sale { position: absolute; top: .6rem; left: .6rem; background: var(--sale); color: #fff; font-size: .7rem; font-weight: 600; padding: .2rem .55rem; }

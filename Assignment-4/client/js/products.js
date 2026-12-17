@@ -1,4 +1,4 @@
-// load products from json and show them on the page
+// load products from our api and show them on the page
 
 let allProducts = [];
 
@@ -67,14 +67,9 @@ function showNewArrivals(products) {
   grid.innerHTML = featured.map(createCard).join("");
 }
 
-// product.html page, finds the product using ?id= from the url
-function showProductDetail(products) {
+// product.html page, product comes from /api/products/:id
+function showProductDetail(product) {
   let box = document.getElementById("product-detail");
-  if (!box) return;
-
-  let params = new URLSearchParams(window.location.search);
-  let id = params.get("id");
-  let product = products.find(p => p.id == id);
 
   if (!product) {
     box.innerHTML = `<p class="grid-msg error">Product not found. <a href="index.html">Go back to home</a></p>`;
@@ -105,20 +100,48 @@ function showProductDetail(products) {
     </div>`;
 }
 
+// product page asks the server for one product only
+async function loadOneProduct() {
+  let id = new URLSearchParams(window.location.search).get("id");
+  let response = await fetch("/api/products/" + encodeURIComponent(id));
+
+  // 404 means this id is not in the database
+  if (response.status == 404) {
+    showProductDetail(null);
+    return;
+  }
+  if (!response.ok) {
+    throw new Error("Server error " + response.status);
+  }
+
+  let product = await response.json();
+  allProducts = [product]; // cart.js looks for the product here
+  showProductDetail(product);
+}
+
+// home page asks the server for all products
+async function loadAllProducts() {
+  let response = await fetch("/api/products");
+  if (!response.ok) {
+    throw new Error("Server error " + response.status);
+  }
+
+  let products = await response.json();
+  allProducts = products;
+
+  showNewArrivals(products);
+  showSection(products, "men");
+  showSection(products, "women");
+  showSection(products, "kids");
+}
+
 async function loadProducts() {
   try {
-    let response = await fetch("products.json");
-    if (!response.ok) {
-      throw new Error("products.json not found");
+    if (document.getElementById("product-detail")) {
+      await loadOneProduct();
+    } else {
+      await loadAllProducts();
     }
-    let products = await response.json();
-    allProducts = products;
-
-    showNewArrivals(products);
-    showSection(products, "men");
-    showSection(products, "women");
-    showSection(products, "kids");
-    showProductDetail(products);
   } catch (error) {
     console.log("Error loading products:", error);
     document.querySelectorAll(".grid-msg").forEach(msg => {
