@@ -187,3 +187,22 @@ del { color: var(--muted); font-weight: 400; font-size: .85em; margin-left: .4re
   .cart-item .item-info { grid-column: 1 / -1; }
   .item-info .thumb { width: 70px; }
 }
+
+/* A4: login / register / orders */
+.user-area { display: flex; align-items: center; gap: .9rem; font-size: .85rem; white-space: nowrap; }
+.user-area a { color: #fff; text-decoration: none; }
+.user-area a:hover { text-decoration: underline; }
+.auth-box { max-width: 440px; margin: 0 auto; }
+.auth-box .btn-dark-ess { margin-top: .5rem; }
+.auth-switch { text-align: center; margin-top: 1.2rem; font-size: .88rem; }
+.auth-switch a { color: var(--ink); font-weight: 600; }
+.form-msg { display: block; text-align: center; font-size: .85rem; font-weight: 500; min-height: 1.2em; margin-bottom: .8rem; }
+.form-msg.error { color: var(--sale); }
+.form-msg.ok { color: #17803d; }
+.login-note { background: var(--soft); padding: .9rem 1rem; margin-bottom: 1.2rem; font-size: .88rem; }
+.login-note a { color: var(--ink); font-weight: 600; }
+.order-card { border: 1px solid #e3e3e3; padding: 1.2rem; margin-bottom: 1rem; }
+.order-card .order-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-weight: 600; margin-bottom: .6rem; }
+.order-card .order-line { display: flex; justify-content: space-between; font-size: .88rem; color: var(--muted); }
+.order-card .order-total { display: flex; justify-content: space-between; border-top: 1px solid #e3e3e3; margin-top: .6rem; padding-top: .6rem; font-weight: 600; }
+@media (max-width: 575px) { .user-area { font-size: .75rem; gap: .6rem; } }

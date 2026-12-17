@@ -74,6 +74,7 @@ document.addEventListener("click", function (e) {
     let qtyBox = document.getElementById("qty");
 
     if (sizeBox) size = sizeBox.value;
+    else if (product.sizes.length > 0) size = product.sizes[0]; // card button: first size, the server needs a valid size
     if (qtyBox) qty = parseInt(qtyBox.value);
     if (isNaN(qty) || qty < 1) qty = 1;
 

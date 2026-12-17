@@ -1,4 +1,4 @@
-// checkout form validation using regex
+// checkout form validation using regex, then the order is sent to our api
 
 let namePattern = /^[A-Za-z ]{3,}$/;
 let emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -83,19 +83,82 @@ document.getElementById("checkout-form").addEventListener("submit", function (e)
     return;
   }
 
-  // order placed
-  let name = document.getElementById("name").value.trim();
-  let total = getSubtotal() + getShipping(getSubtotal());
-  let orderNo = Math.floor(100000 + Math.random() * 900000);
+  // only logged in users can order
+  if (!getToken()) {
+    window.location.href = "login.html?next=checkout.html";
+    return;
+  }
 
-  document.getElementById("success-text").textContent =
-    "Thank you " + name + "! Your order #" + orderNo + " of " + formatPrice(total) + " has been placed. We will contact you soon.";
-
-  document.getElementById("checkout-content").style.display = "none";
-  document.getElementById("order-success").style.display = "block";
-
-  cart = [];
-  saveCart();
+  placeOrder();
 });
+
+// send the cart to the server, it saves the order in the database
+async function placeOrder() {
+  let button = document.querySelector("#checkout-form button");
+  let cartError = document.getElementById("cart-error");
+  button.disabled = true;
+  button.textContent = "Placing order...";
+
+  let order = {
+    // only id, size and qty, the server takes names and prices from the database
+    items: cart.map(item => ({ id: item.id, size: item.size, qty: item.qty })),
+    shippingDetails: {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      address: document.getElementById("address").value.trim()
+    }
+  };
+
+  try {
+    let response = await fetch("/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + getToken() // the login token
+      },
+      body: JSON.stringify(order)
+    });
+    let data = await response.json();
+
+    // token missing or expired, log in again and come back
+    if (response.status == 401) {
+      logout();
+      window.location.href = "login.html?next=checkout.html";
+      return;
+    }
+
+    if (response.status == 201) {
+      let orderNo = data.order._id.slice(-6).toUpperCase();
+      document.getElementById("success-text").textContent =
+        "Thank you " + data.order.shippingDetails.name + "! Your order #" + orderNo + " of " +
+        formatPrice(data.order.total) + " has been placed. You can see it in My Orders.";
+
+      document.getElementById("checkout-content").style.display = "none";
+      document.getElementById("order-success").style.display = "block";
+
+      cart = [];
+      saveCart();
+      return;
+    }
+
+    // 400 or 404, show the server's message
+    cartError.textContent = data.message;
+  } catch (error) {
+    cartError.textContent = "Could not reach the server. Please try again.";
+  }
+
+  button.disabled = false;
+  button.textContent = "Place Order";
+}
+
+// logged in: fill name and email, logged out: show the login note
+let currentUser = getUser();
+if (currentUser && getToken()) {
+  document.getElementById("name").value = currentUser.name;
+  document.getElementById("email").value = currentUser.email;
+} else {
+  document.getElementById("login-note").style.display = "block";
+}
 
 showSummary();

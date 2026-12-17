@@ -26,6 +26,7 @@
         <li class="nav-item"><a class="nav-link" href="index.html#kids">Kids</a></li>
       </ul>
       <div class="tools d-flex align-items-center">
+        <span class="user-area" id="user-area"></span>
         <a class="cart-link" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cart-count" id="cart-count">0</span></a>
       </div>
     </div>
@@ -50,6 +51,7 @@
       <!-- form -->
       <div class="col-12 col-lg-7">
         <h2 class="cat-title">Shipping Details</h2>
+        <p class="login-note" id="login-note" style="display: none;">You need to <a href="login.html?next=checkout.html">log in</a> before placing your order. New here? <a href="register.html?next=checkout.html">Create an account</a></p>
         <form id="checkout-form" novalidate>
           <div class="form-group">
             <label for="name">Full Name</label>
@@ -99,6 +101,7 @@
   </div>
 </footer>
 
+<script src="js/auth.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/checkout.js"></script>
 </body>
