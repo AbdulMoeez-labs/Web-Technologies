@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 - Products from API</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR: same style as lab 2 and lab 3 -->
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">My Shop</a>
+    <a class="nav-link text-white-50" href="/api/products" target="_blank">View raw JSON</a>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <h1 class="h3 mb-1">Products from our API</h1>
+  <p class="text-muted mb-4">This page gets the products from <code>GET /api/products</code> using fetch.</p>
+
+  <p id="status" class="text-muted">Loading products...</p>
+  <div id="product-list" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
