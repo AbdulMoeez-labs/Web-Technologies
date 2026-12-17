@@ -7,6 +7,7 @@ const connectDB = require("./config/db");
 const logger = require("./middleware/logger");
 const notFound = require("./middleware/notFound");
 const productRoutes = require("./routes/productRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -20,6 +21,7 @@ app.use(express.static(path.join(__dirname, "..", "client")));
 
 // api routes
 app.use("/api/products", productRoutes);
+app.use("/api/auth", authRoutes);
 
 // any other /api url that did not match
 app.use("/api", notFound);
