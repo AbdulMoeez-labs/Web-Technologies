@@ -155,4 +155,8 @@ del { color: var(--muted); font-weight: 400; font-size: .85em; margin-left: .4re
 .notice.error { background: #fdeaea; color: #b3141a; }
 .admin-form { max-width: 420px; margin: 0 auto; }
 .admin-form label { display: block; font-size: .8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 1.2rem; }
-.admin-form input { display: block; width: 100%; margin-top: .3rem; padding: .55rem .8rem; border: 1px solid #cfcfcf; background: #fff; }
+.admin-form input, .admin-form select, .admin-form textarea { display: block; width: 100%; margin-top: .3rem; padding: .55rem .8rem; border: 1px solid #cfcfcf; background: #fff; }
+.admin-table { font-size: .9rem; }
+.admin-table th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.admin-table .actions { display: flex; gap: .5rem; }
+.admin-table .btn-dark-ess { width: auto; padding: .4rem .9rem; }

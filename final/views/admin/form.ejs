@@ -1,0 +1,29 @@
+<%- include("../partials/header") %>
+
+<!-- used to add and to edit a product -->
+<main>
+  <%- include("../partials/admin-banner", { heading }) %>
+
+  <div class="container section">
+    <form class="admin-form" action="<%= action %>" method="post">
+      <% errors.forEach(error => { %>
+      <p class="notice error" role="alert"><%= error %></p>
+      <% }) %>
+      <label>Name<input type="text" name="name" value="<%= product.name %>"></label>
+      <label>Price (Rs.)<input type="text" inputmode="decimal" name="price" value="<%= product.price %>"></label>
+      <label>Category<select name="category">
+        <option value="">Choose a category</option>
+        <% categories.forEach(name => { %>
+        <option value="<%= name %>" <%= name === product.category ? "selected" : "" %>><%= name %></option>
+        <% }) %>
+      </select></label>
+      <label>Image<input type="text" name="image" value="<%= product.image %>" placeholder="/images/Men.webp"></label>
+      <label>Description<textarea name="description" rows="4"><%= product.description %></textarea></label>
+      <label>Stock<input type="text" inputmode="numeric" name="stock" value="<%= product.stock %>" placeholder="10"></label>
+      <button class="btn-dark-ess" type="submit">Save</button>
+      <a class="btn-dark-ess light mt-2" href="/admin/products">Cancel</a>
+    </form>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>
