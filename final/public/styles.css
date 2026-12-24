@@ -18,9 +18,9 @@ a { color: inherit; text-decoration: none; }
 .brand:hover { color: #fff; }
 .nav-link { color: #fff; text-transform: uppercase; letter-spacing: .04em; padding: .4rem 1rem; }
 .nav-link:hover { color: #fff; opacity: .75; }
-.navbar-nav a[href="#home"], body:has(#men:target, [id^="men-"]:target) a[href="#men"],
-body:has(#women:target, [id^="women-"]:target) a[href="#women"], body:has(#kids:target, [id^="kids-"]:target) a[href="#kids"] { font-weight: 700; }
-body:has(.view:target) .navbar-nav a[href="#home"] { font-weight: 400; }
+.navbar-nav a[href="/#home"], body:has(#men:target, [id^="men-"]:target) a[href="/#men"],
+body:has(#women:target, [id^="women-"]:target) a[href="/#women"], body:has(#kids:target, [id^="kids-"]:target) a[href="/#kids"] { font-weight: 700; }
+body:has(.view:target) .navbar-nav a[href="/#home"] { font-weight: 400; }
 .tools { gap: 1.1rem; color: #fff; }
 .tools input { background: transparent; border: 0; border-bottom: 1px solid #fff; color: #fff; width: 130px; outline: 0; font-size: .9rem; }
 .tools input::placeholder { color: #ccc; }
