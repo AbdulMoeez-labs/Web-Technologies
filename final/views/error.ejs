@@ -1,0 +1,13 @@
+<%- include("partials/header") %>
+
+<!-- used for 404 and 500 pages -->
+<main>
+  <div class="page-banner"><div class="container"><h1><%= heading %></h1>
+    <div class="breadcrumbs"><a href="/">Home</a> / Error <%= code %></div></div></div>
+  <div class="container section text-center">
+    <p class="empty-msg"><%= message %></p>
+    <a class="btn-dark-ess btn-back" href="/">Back to Home</a>
+  </div>
+</main>
+
+<%- include("partials/footer") %>
