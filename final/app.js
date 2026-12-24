@@ -4,6 +4,7 @@ require("dotenv").config({ quiet: true }); // reads .env
 const express = require("express");
 const path = require("path");
 const connectDB = require("./config/db");
+const { LOW_STOCK } = require("./config/limits");
 const { pageNotFound, errorHandler } = require("./middleware/errors");
 const shopRoutes = require("./routes/shop");
 
@@ -17,6 +18,8 @@ app.set("views", path.join(__dirname, "views"));
 // used in the views, 1495 becomes 1,495.00
 app.locals.formatPrice = (price) =>
   price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+app.locals.LOW_STOCK = LOW_STOCK;
 
 // css and images come from the public folder
 app.use(express.static(path.join(__dirname, "public")));

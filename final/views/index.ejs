@@ -25,19 +25,54 @@
 
     <section class="section reveal" id="products"><div class="container">
       <h2 class="section-title">New Arrivals</h2>
-      <% if (products.length === 0) { %>
+      <% if (categories.length === 0) { %>
         <p class="empty-msg">No products available</p>
+      <% } else { %>
+
+      <!-- search form -->
+      <form class="filters" action="/#products" method="get">
+        <input type="search" name="q" value="<%= q %>" placeholder="Search products" aria-label="Search products">
+        <select name="category" aria-label="Category">
+          <option value="">All categories</option>
+          <% categories.forEach(name => { %>
+          <option value="<%= name %>" <%= name === category ? "selected" : "" %>><%= name %></option>
+          <% }) %>
+        </select>
+        <select name="sort" aria-label="Sort by">
+          <option value="newest" <%= sort === "newest" ? "selected" : "" %>>Newest</option>
+          <option value="price_asc" <%= sort === "price_asc" ? "selected" : "" %>>Price: low to high</option>
+          <option value="price_desc" <%= sort === "price_desc" ? "selected" : "" %>>Price: high to low</option>
+        </select>
+        <button class="btn-dark-ess" type="submit">Search</button>
+      </form>
+
+      <p class="result-count">Showing <%= products.length %> of <%= total %> products</p>
+      <% if (total === 0) { %>
+        <p class="empty-msg">No products match your search</p>
       <% } else { %>
       <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
         <% products.forEach(product => { %>
         <div class="col"><article class="product-card">
-          <a class="card-wrap d-block" href="/products/<%= product.id %>"><span class="thumb" style="--img:url('<%= product.image %>')"><span class="badge-sale">-50%</span></span></a>
+          <a class="card-wrap d-block" href="/products/<%= product.id %>"><span class="thumb" style="--img:url('<%= product.image %>')"><span class="badge-sale">-50%</span>
+            <% if (product.stock === 0) { %><span class="stock out badge-stock">Out of stock</span>
+            <% } else if (product.stock < LOW_STOCK) { %><span class="stock low badge-stock">Low stock</span><% } %>
+          </span></a>
           <h3 class="name"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
           <div class="price"><span class="now">Rs. <%= formatPrice(product.price) %></span><del>Rs. <%= formatPrice(product.price * 2) %></del></div>
-          <label class="btn-dark-ess" for="cart-pop">Add to Cart</label>
+          <% if (product.stock > 0) { %><label class="btn-dark-ess" for="cart-pop">Add to Cart</label><% } %>
         </article></div>
         <% }) %>
       </div>
+
+      <!-- page links -->
+      <nav class="pages" aria-label="Pages">
+        <% if (page > 1) { %><a href="<%= pageLink(page - 1) %>">Previous</a><% } else { %><span class="off">Previous</span><% } %>
+        <% for (let i = 1; i <= totalPages; i++) { %>
+        <% if (i === page) { %><span class="current" aria-current="page"><%= i %></span><% } else { %><a href="<%= pageLink(i) %>"><%= i %></a><% } %>
+        <% } %>
+        <% if (page < totalPages) { %><a href="<%= pageLink(page + 1) %>">Next</a><% } else { %><span class="off">Next</span><% } %>
+      </nav>
+      <% } %>
       <% } %>
     </div></section>
 

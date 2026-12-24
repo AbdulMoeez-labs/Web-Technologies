@@ -13,7 +13,7 @@
           <p class="pd-price"><span class="now">Rs. <%= formatPrice(product.price) %></span><del>Rs. <%= formatPrice(product.price * 2) %></del></p>
           <p class="pd-desc"><%= product.description %></p>
           <% if (product.stock > 0) { %>
-          <p><span class="stock">In stock</span></p>
+          <p><span class="stock">In stock</span><% if (product.stock < LOW_STOCK) { %> <span class="stock low">Low stock</span><% } %></p>
           <div class="opts"><label>Size<select><option>S</option><option>M</option><option>L</option></select></label></div>
           <div class="pd-actions"><input class="qty" type="number" min="1" value="1"><label class="btn-dark-ess" for="cart-pop">Add to Cart</label></div>
           <% } else { %>
