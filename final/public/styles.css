@@ -150,3 +150,9 @@ del { color: var(--muted); font-weight: 400; font-size: .85em; margin-left: .4re
 .pages a:hover, .pages .current { background: var(--ink); color: #fff; }
 .pages .off { border-color: var(--line); color: #aaa; }
 .result-count { font-size: .85rem; color: var(--muted); }
+.logout { margin-top: 1rem; }
+.notice { padding: .7rem 1rem; font-size: .9rem; background: #e7f6ec; color: #17803d; }
+.notice.error { background: #fdeaea; color: #b3141a; }
+.admin-form { max-width: 420px; margin: 0 auto; }
+.admin-form label { display: block; font-size: .8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 1.2rem; }
+.admin-form input { display: block; width: 100%; margin-top: .3rem; padding: .55rem .8rem; border: 1px solid #cfcfcf; background: #fff; }

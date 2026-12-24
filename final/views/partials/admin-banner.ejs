@@ -1,0 +1,6 @@
+<div class="page-banner"><div class="container"><h1><%= heading %></h1>
+  <div class="breadcrumbs"><a href="/">Home</a> / Admin</div>
+  <% if (locals.isAdmin) { %>
+  <form class="logout" action="/admin/logout" method="post"><button class="btn-dark-ess btn-back" type="submit">Logout</button></form>
+  <% } %>
+</div></div>
